@@ -1,5 +1,5 @@
-import { ExternalLink, Github } from "lucide-react";
-import { profile, projects } from "@/lib/data";
+import { ExternalLink, Github, Sparkles } from "lucide-react";
+import { apify, apifyActorUrl, apifyActors, profile, projects } from "@/lib/data";
 
 export function ProjectsApp() {
   return (
@@ -40,6 +40,39 @@ export function ProjectsApp() {
           </li>
         ))}
       </ul>
+
+      <div className="pathbar pathbar-section">
+        <span className="pathbar-path">~/projects/apify</span>
+        <span className="pathbar-count">{apifyActors.length} actors</span>
+      </div>
+
+      <ul className="project-list">
+        {apifyActors.map((a) => (
+          <li key={a.slug} className="project">
+            <div className="project-head">
+              <h3>{a.name}</h3>
+            </div>
+            <p className="project-desc">{a.description}</p>
+            <ul className="tag-list" aria-label="Platform">
+              <li className="tag">Apify Store</li>
+            </ul>
+            <div className="project-actions">
+              <a className="btn-soft" href={apifyActorUrl(a.slug)} target="_blank" rel="noreferrer">
+                <ExternalLink aria-hidden="true" />
+                Try it on Apify
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <a className="more-row" href={apify.signUpUrl} target="_blank" rel="noreferrer">
+        <Sparkles aria-hidden="true" />
+        <span>
+          <strong>New to Apify?</strong>
+          <span>The free plan gives you $5 of usage every month, with no credit card needed. (Referral link)</span>
+        </span>
+      </a>
 
       <a className="more-row" href={profile.github.url} target="_blank" rel="noreferrer">
         <Github aria-hidden="true" />

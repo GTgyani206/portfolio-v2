@@ -1016,6 +1016,10 @@ body {
   font-size: 13px;
 }
 
+.pathbar-section {
+  margin-top: 24px;
+}
+
 .pathbar-path {
   font-family: var(--font-mono), ui-monospace, monospace;
   color: var(--ink);
