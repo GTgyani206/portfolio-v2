@@ -72,6 +72,66 @@ export const projects: Project[] = [
   },
 ];
 
+// Apify Store actors. Every Apify link carries the scrapeboss referral code.
+const APIFY_REF = "fpr=scrapeboss";
+
+export const apify = {
+  profileUrl: `https://apify.com/gtgyani206?${APIFY_REF}`,
+  signUpUrl: `https://console.apify.com/sign-up?${APIFY_REF}`,
+};
+
+export type ApifyActor = {
+  slug: string;
+  name: string;
+  description: string;
+};
+
+export const apifyActors: ApifyActor[] = [
+  {
+    slug: "linkedin-company-scraper",
+    name: "LinkedIn Company Jobs Scraper",
+    description: "Job listings from LinkedIn company pages",
+  },
+  {
+    slug: "linkedin-jobs-search-scraper",
+    name: "LinkedIn Jobs Search Scraper",
+    description: "Fresh LinkedIn jobs by keyword and location",
+  },
+  {
+    slug: "greenhouse-job-extractor",
+    name: "Greenhouse Jobs Extractor",
+    description: "Clean job data from Greenhouse job boards",
+  },
+  {
+    slug: "google-maps-business-scraper",
+    name: "Google Maps Business Scraper",
+    description: "Local business leads from Google Maps",
+  },
+  {
+    slug: "google-maps-restaurant-scraper",
+    name: "Google Maps Restaurant Scraper",
+    description: "Restaurant leads and local market research",
+  },
+  {
+    slug: "website-menu-enrichment-scraper",
+    name: "Website Menu Enrichment Scraper",
+    description: "Menus and prices from restaurant websites",
+  },
+  {
+    slug: "website-enrichment-scraper",
+    name: "Website Enrichment Scraper",
+    description: "Business details and emails from any website",
+  },
+  {
+    slug: "indiamart-scraper",
+    name: "IndiaMART Extractor",
+    description: "Product listings from IndiaMART",
+  },
+];
+
+export const apifyActorUrl = (slug: string) =>
+  `https://apify.com/gtgyani206/${slug}?${APIFY_REF}`;
+
 export type SkillCategory = {
   id: "languages" | "frontend" | "backend" | "genai" | "devops";
   name: string;
